@@ -3,7 +3,7 @@
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />	
 		<title>
-			Word Fallen Game
+			Word Fallen Game !!
 		</title>
 		<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 	</head>
@@ -12,7 +12,6 @@
 	
 		<div class="flex justify-between px-6 py-4 bg-black-900 border-b border-white-700">
 			<h1 class="text-xl font-bold text-[#a789b3] ml-10 mt-3">FALLING WORD CHALLENGE</h1>
-
 			<div class="flex gap-6 text-center mr-20">
 				  <div class="ml-5">
 					<p class="text-white-400">Score</p>
@@ -31,7 +30,6 @@
 			</div>
 		</div>
 		
-		
 		<div id="playfield" class="relative h-[70vh] overflow-hidden bg-slate-950/40">
 			<div id= "word1"  class="falling text-2xl font-bold text-[#a789b3] " style="left:10%" >
 				Apple
@@ -46,16 +44,20 @@
 			</div>
 		</div>
 		
-		
 		<div class="flex justify-center p-6 bg-slate-900">
-			<input type="text" id="typeInput" autocomplete="off" placeholder="Type The Falling Word" 
-			      class="w-full max-w-xl px-5 py-3 rounded-xl bg-slate-800 text-white text-xl text-center outline-none focus:ring-2 focus:ring-[#a789b3]"
-			>
+			<input type="text" id="typeInput" autocomplete="off" placeholder="Type The Falling Word" class="w-full max-w-xl px-5 py-3 rounded-xl bg-slate-800 text-white text-xl text-center outline-none focus:ring-2 focus:ring-[#a789b3]">
 		</div>
 		
 		<script>
-		
-		
+			const words = [
+				"apple" , "banana" ,"cherry" , "dragon",
+				"eagle" , "forest" , "garden" , "yellow",
+				"lemon" , "jungle" , "cherry" , "kitten" ,
+				"mango" , "orange" , "panda" , "Ninja" ,
+				"purple", "bullet" , "laptop" , "languages"
+			];		
+			
+			const input = document,getElementById("typeInput").value;
 		
 		</script>
 	</body>
