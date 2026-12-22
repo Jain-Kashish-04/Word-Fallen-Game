@@ -61,11 +61,11 @@
 			</div>
 		
 			<div id="gameArea" class="bg-slate-800 rounded-xl border border-slate-600">
-				<div class="falling fall1 text-2xl font-bold text-amber-300" style="left:10%"></div>
+				<div id="word1" class="falling fall1 text-2xl font-bold text-amber-300" style="left:10%"></div>
 
-				<div class="falling fall1 text-2xl font-bold text-amber-300" style="left:40%"></div>
+				<div id="word2" class="falling fall1 text-2xl font-bold text-amber-300" style="left:40%"></div>
 
-				<div class="falling fall1 text-2xl font-bold text-amber-300" style="left:70%"></div>
+				<div id="word3" class="falling fall1 text-2xl font-bold text-amber-300" style="left:70%"></div>
 			</div>
 			
 			<input type="text" id="typeInput" placeholder="Type the Falling Word" class="w-full mt-5 p-3 rounded-lg text-white" >
@@ -82,6 +82,23 @@
 			];		
 			
 			const input = document.getElementById("typeInput").value;
+			const gameArea = document.getElementById('gameArea').value;
+			
+			let score = 0;
+			let correct = 0;
+			let wrong = 0;
+			
+			let wordElements = [
+				document.getElementById('word1'),
+				document.getElementById('word2'),
+				document.getElementById('word3')
+			];
+			
+			for(let i = 0; i< wordElements.length ; i++ ){
+				let random = Math.floor(Math.random() * words.length);
+				wordElements[i].innerHTML = words[random];
+			}
+			
 			
 			
 			
