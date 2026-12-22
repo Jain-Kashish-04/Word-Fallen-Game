@@ -1,166 +1,284 @@
+<!DOCTYPE html>
 <html>
 	<head>
-		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1.0" />	
-		<title>
-			Word Fallen Game !!
-		</title>
-		<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-		 <style>
-        #gameArea {
-            height: 400px;
-            position: relative;
-            overflow: hidden;
-        }
 
-        .falling {
-            position: absolute;
-            top: 0px;
-        }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jungle Word Adventure</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 
-        .fall1 {
-            animation: fall 8s linear ;
-        }
+		<style>
 
-        .fall2 {
-            animation: fallAgain 8s linear ;
-        }
+			* {
+				box-sizing: border-box;
+			}
 
-  @keyframes fall {
-            from { top: 0px; }
-            to { top: calc(100% - 35px); }
-        }
+			body {
+				margin: 0;
+				font-family: 'Trebuchet MS', sans-serif;
+			}
 
-        @keyframes fallAgain {
-            from { top: 0px; }
-            to { top: calc(100% - 35px); }
-        }
-    </style>
+			#gameArea {
+				position: absolute;
+				top: 0;
+				left: 0;
+				right: 0;
+				bottom: 0;
+				overflow: hidden;
+				padding-top: 80px;
+				padding-bottom: 55px;
+			}
+
+			.falling {
+				position: absolute;
+				top: 0px;
+				white-space: nowrap;
+			}
+
+			.fall1 {
+				animation: fall 8s linear;
+			}
+
+			.fall2 {
+				animation: fallAgain 8s linear;
+			}
+
+			@keyframes fall {
+
+				from {
+					top: 80px;
+				}
+
+				to {
+					top: calc(100% - 100px);
+				}
+
+			}
+
+			@keyframes fallAgain {
+
+				from {
+					top: 80px;
+				}
+
+				to {
+					top: calc(100% - 100px);
+				}
+
+			}
+
+		</style>
+
 	</head>
-	
-	<body class="bg-black text-white min-h-screen flex justify-center items-center">
-	
-		<div class = "w-full max-w-xl p-6">
-		
-			<h1 class="text-3xl font-bold text-center mb-6" >   Falling words - Type Matching  </h1>
-				
-			<div class="flex justify-around mb-5 text-lg" >
-				<p>Score: <span id="score">0</span></p>
-				<p>Correct: <span id="correct">0</span></p>
-				<p>Wrong: <span id="wrong">0</span></p>
-			</div>
-		
-			<div id="gameArea" class="bg-slate-800 rounded-xl border border-slate-600">
-				<div id="word1" class="falling fall1 text-2xl font-bold text-amber-300" style="left:10%"></div>
 
-				<div id="word2" class="falling fall1 text-2xl font-bold text-amber-300" style="left:40%"></div>
 
-				<div id="word3" class="falling fall1 text-2xl font-bold text-amber-300" style="left:70%"></div>
-			</div>
-			
-			<input type="text" id="typeInput" placeholder="Type the Falling Word" class="w-full mt-5 p-3 rounded-lg text-white" >
-		
-		</div>
-		
-		<script>
-			const words = [
-				"apple" , "banana" ,"cherry" , "dragon",
-				"eagle" , "forest" , "garden" , "yellow",
-				"lemon" , "jungle" , "cherry" , "kitten" ,
-				"mango" , "orange" , "panda" , "Ninja" ,
-				"purple", "bullet" , "laptop" , "languages"
-			];		
-			
-			const input = document.getElementById("typeInput");
-			const gameArea = document.getElementById('gameArea');
-			
-			let score = 0;
-			let correct = 0;
-			let wrong = 0;
-			
-			let wordElements = [
-				document.getElementById('word1'),
-				document.getElementById('word2'),
-				document.getElementById('word3')
-			];
-			
-			for(let i = 0; i< wordElements.length ; i++ ){
-				let random = Math.floor(Math.random() * words.length);
-					document.getElementById("word" + (i + 1)).innerHTML = words[random];		
-				}
-			
-			
-			function checkword(){
-			
-				let typed = document.getElementById('typeInput').value.toLowerCase().trim();
-			
-				if(typed == ""){
-					return;
-				}
-				
-				let found = false;
-				
-				for(let i = 0; i < wordElements.length ; i++){
-					
-					let currentWord = document.getElementById('word' + (i+1)).innerHTML.trim();
-					
-					if(currentWord == typed){
-					
-						found = true ;
-						let random = Math.floor(Math.random() * words.length);
-						
-						while(words[random] == typed){
-							random = Math.floor(Math.random() * words.length);
-						}
-						
-						document.getElementById("word" + (i + 1)).innerHTML = words[random];
-						
-						let oldClass = wordElements[i].className ;
-						
-						if(oldClass.includes("fall1") ){
-							wordElements[i]. className = oldClass.replace('fall1' , 'fall2');
-						}else{
-							wordElements[i]. className = oldClass.replace('fall2' , 'fall1');
-						}
-						
-						score  = score + 5;
-						correct ++ ;
-						
-						document.getElementById('score').innerHTML = score ;
-						document.getElementById('correct').innerHTML = correct;
-						
-						document.getElementById("typeInput").value = "";
-						break;
-					}
-				}
-				return found;
-			}
-			
-			input.addEventListener("keyup", function(event) {
+<body class="h-screen overflow-hidden bg-slate-900">
 
-			let typed = input.value.toLowerCase().trim();
+    <div class="h-full flex flex-col p-2 md:p-3 gap-2">
 
-			if(typed == ""){
-				return;
-			}
+        <div class="flex justify-between items-center px-2">
+            <h1 class="text-xl md:text-3xl font-black text-yellow-300">🌴 WORD JUNGLE</h1>
 
-			if(event.key == "Enter" || event.key == " ") {
+            <div class="flex gap-2 md:gap-4">
+                <div class="bg-yellow-400 text-yellow-950 px-2 md:px-5 py-2 rounded-xl font-black shadow-lg text-sm md:text-lg">
+                    ⭐ <span id="score">0</span>
+                </div>
 
-				let found = checkword();
+                <div class="bg-green-500 text-white px-2 md:px-5 py-2 rounded-xl font-black shadow-lg text-sm md:text-lg">
+                    ✓ <span id="correct">0</span>
+                </div>
 
-				if(found == false) {
-					wrong++;
-					document.getElementById('wrong').innerHTML = wrong;
-					input.value = "";
-				}
+                <div class="bg-red-500 text-white px-2 md:px-5 py-2 rounded-xl font-black shadow-lg text-sm md:text-lg">
+                    ✕ <span id="wrong">0</span>
+                </div>
+            </div>
+        </div>
 
-			} else {
-				checkword();
-			}
 
-		});
-		
-		  for (let i = 0; i < wordElements.length; i++) {
+        <div class="flex-1 min-h-0 relative overflow-hidden rounded-2xl border-4 border-amber-900 shadow-2xl">
+            <div class="absolute inset-0 bg-gradient-to-b from-sky-300 via-teal-500 to-teal-800">
+
+                <div class="absolute top-4 left-10 text-5xl md:text-7xl">☀️</div>
+                <div class="absolute top-5 right-20 text-5xl">☁️</div>
+                <div class="absolute top-20 left-1/3 text-4xl">☁️</div>
+                <div class="absolute top-24 left-0 text-7xl opacity-70">⛰️</div>
+                <div class="absolute top-20 right-0 text-7xl opacity-70">⛰️</div>
+                <div class="absolute top-0 left-0 text-7xl md:text-8xl">🌳</div>
+                <div class="absolute top-0 right-0 text-7xl md:text-8xl">🌴</div>
+                <div class="absolute bottom-0 left-0 text-7xl md:text-8xl">🌿</div>
+                <div class="absolute bottom-0 right-0 text-7xl md:text-8xl">🌳</div>
+                <div class="absolute bottom-0 left-0 w-full h-1/3 bg-gradient-to-b from-cyan-500 to-teal-600 opacity-80"> </div>
+
+            </div>
+
+            <div class="absolute top-3 left-1/2 -translate-x-1/2 z-20">
+                <div class="bg-white border-2 border-green-600 rounded-xl px-4 md:px-8 py-2 shadow-xl">
+                    <h2 class="text-sm md:text-xl font-black text-green-800 whitespace-nowrap">🐒 CATCH THE FALLING WORDS!</h2>
+                </div>
+            </div>
+
+            <div id="gameArea">
+                <div id="word1"
+                    class="falling fall1 bg-white text-gray-800 border-2 border-green-600 rounded-xl px-4 py-2 text-lg md:text-2xl font-bold shadow-xl"style="left:10%">
+                </div>
+
+                <div id="word2"
+                    class="falling fall1 bg-white text-gray-800 border-2 border-green-600 rounded-xl px-4 py-2 text-lg md:text-2xl font-bold shadow-xl"style="left:40%">
+                </div>
+
+                <div id="word3"
+                    class="falling fall1 bg-white text-gray-800 border-2 border-green-600 rounded-xl px-4 py-2 text-lg md:text-2xl font-bold shadow-xl"style="left:70%">
+                </div>
+            </div>
+
+            <div class="absolute bottom-1 left-3 text-4xl md:text-6xl z-10">🐒</div>
+            <div class="absolute bottom-1 right-3 text-4xl md:text-6xl z-10">🐯</div>
+            <div class="absolute bottom-1 left-1/2 -translate-x-1/2 text-3xl md:text-5xl z-10">🐸</div>
+        </div>
+
+        <div class="flex items-center gap-2 bg-green-950 p-2 md:p-3 rounded-xl border-2 border-green-500 shadow-xl">
+            <div class="text-3xl hidden sm:block">🎯</div>
+            <input type="text" id="typeInput" placeholder=" Type the falling word here..."  class="flex-1 min-w-0 bg-white text-gray-900 px-4 py-3 rounded-xl outline-none border-2 border-yellow-400 focus:border-pink-500 text-base md:text-xl font-bold">
+            <div class="text-3xl hidden sm:block">🏆</div>
+        </div>
+
+    </div>
+
+    <script>
+
+        const words = [
+            "apple", "banana", "cherry", "dragon",
+            "eagle", "forest", "garden", "yellow",
+            "lemon", "jungle", "cherry", "kitten",
+            "mango", "orange", "panda", "ninja",
+            "purple", "bullet", "laptop", "languages"
+        ];
+
+        const input = document.getElementById("typeInput");
+
+        const gameArea = document.getElementById("gameArea");
+
+        let score = 0;
+        let correct = 0;
+        let wrong = 0;
+
+        let wordElements = [
+            document.getElementById("word1"),
+            document.getElementById("word2"),
+            document.getElementById("word3")
+        ];
+
+
+        // GENERATE RANDOM WORDS
+
+        for(let i = 0; i < wordElements.length; i++) {
+
+            let random = Math.floor(Math.random() * words.length);
+
+            document.getElementById("word" + (i + 1)).innerHTML = words[random];
+
+        }
+
+
+        // CHECK WORD
+
+        function checkword() {
+
+            let typed = document.getElementById("typeInput").value.toLowerCase().trim();
+
+            if(typed == "") {
+                return;
+            }
+
+            let found = false;
+
+            for(let i = 0; i < wordElements.length; i++) {
+
+                let currentWord = document.getElementById("word" + (i + 1)).innerHTML.trim();
+
+                if(currentWord == typed) {
+
+                    found = true;
+
+                    let random = Math.floor(Math.random() * words.length);
+
+                    while(words[random] == typed) {
+
+                        random = Math.floor(Math.random() * words.length);
+
+                    }
+
+                    document.getElementById("word" + (i + 1)).innerHTML = words[random];
+
+                    let oldClass = wordElements[i].className;
+
+                    if(oldClass.includes("fall1")) {
+
+                        wordElements[i].className = oldClass.replace("fall1", "fall2");
+
+                    } else {
+
+                        wordElements[i].className = oldClass.replace("fall2", "fall1");
+
+                    }
+
+                    score = score + 5;
+
+                    correct++;
+
+                    document.getElementById("score").innerHTML = score;
+
+                    document.getElementById("correct").innerHTML = correct;
+
+                    document.getElementById("typeInput").value = "";
+
+                    break;
+
+                }
+
+            }
+
+            return found;
+
+        }
+
+
+        // INPUT EVENT
+
+        input.addEventListener("keyup", function(event) {
+
+            let typed = input.value.toLowerCase().trim();
+
+            if(typed == "") {
+                return;
+            }
+
+            if(event.key == "Enter" || event.key == " ") {
+
+                let found = checkword();
+
+                if(found == false) {
+
+                    wrong++;
+
+                    document.getElementById("wrong").innerHTML = wrong;
+
+                    input.value = "";
+
+                }
+
+            } else {
+
+                checkword();
+
+            }
+
+        });
+
+
+        // WORD FALLING EVENT
+
+        for(let i = 0; i < wordElements.length; i++) {
 
             wordElements[i].addEventListener("animationend", function() {
 
@@ -174,18 +292,22 @@
 
                 let oldClass = wordElements[i].className;
 
-                if (oldClass.includes("fall1")) {
+                if(oldClass.includes("fall1")) {
+
                     wordElements[i].className = oldClass.replace("fall1", "fall2");
+
                 } else {
+
                     wordElements[i].className = oldClass.replace("fall2", "fall1");
+
                 }
 
             });
 
         }
-			
-			
-		</script>
-	</body>
-	
+
+    </script>
+
+</body>
+
 </html>
