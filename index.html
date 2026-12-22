@@ -6,14 +6,46 @@
 			Word Fallen Game !!
 		</title>
 		<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-		
-		
-		<style>
-		
-		
-		
-		
-		</style>
+		 <style>
+        #gameArea {
+            height: 400px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .falling {
+            position: absolute;
+            top: 0px;
+        }
+
+        .fall1 {
+            animation: fall 8s linear infinite;
+        }
+
+        .fall2 {
+            animation: fallAgain 8s linear infinite;
+        }
+
+        @keyframes fall {
+            from {
+                top: 0px;
+            }
+
+            to {
+                top: calc(100% - 35px);
+            }
+        }
+
+        @keyframes fallAgain {
+            from {
+                top: 0px;
+            }
+
+            to {
+                top: calc(100% - 35px);
+            }
+        }
+    </style>
 	</head>
 	
 	<body class="bg-black text-white min-h-screen flex justify-center items-center">
@@ -23,14 +55,20 @@
 			<h1 class="text-3xl font-bold text-center mb-6" >   Falling words - Type Matching  </h1>
 				
 			<div class="flex justify-around mb-5 text-lg" >
-				<p>  </p>
-		
+				<p>Score: <span id="score">0</span></p>
+				<p>Correct: <span id="correct">0</span></p>
+				<p>Wrong: <span id="wrong">0</span></p>
 			</div>
 		
-		
-		
-		
-		
+			<div id="gameArea" class="bg-slate-800 rounded-xl border border-slate-600">
+				<div class="falling fall1 text-2xl font-bold text-amber-300" style="left:10%"></div>
+
+				<div class="falling fall1 text-2xl font-bold text-amber-300" style="left:40%"></div>
+
+				<div class="falling fall1 text-2xl font-bold text-amber-300" style="left:70%"></div>
+			</div>
+			
+			<input type="text" id="typeInput" placeholder="Type the Falling Word" class="w-full mt-5 p-3 rounded-lg text-white" >
 		
 		</div>
 		
@@ -44,6 +82,8 @@
 			];		
 			
 			const input = document.getElementById("typeInput").value;
+			
+			
 			
 			
 
