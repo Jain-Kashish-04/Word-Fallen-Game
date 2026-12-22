@@ -81,8 +81,8 @@
 				"purple", "bullet" , "laptop" , "languages"
 			];		
 			
-			const input = document.getElementById("typeInput").value;
-			const gameArea = document.getElementById('gameArea').value;
+			const input = document.getElementById("typeInput");
+			const gameArea = document.getElementById('gameArea');
 			
 			let score = 0;
 			let correct = 0;
@@ -96,14 +96,54 @@
 			
 			for(let i = 0; i< wordElements.length ; i++ ){
 				let random = Math.floor(Math.random() * words.length);
-				wordElements[i].innerHTML = words[random];
-			}
+					document.getElementById("word" + (i + 1)).innerHTML = words[random];		
+				}
 			
 			
+			function checkword(){
 			
+				let typed = document.getElementById('typeInput').value.toLowerCase().trim();
 			
+				if(typed == ""){
+					return;
+				}
+				
+				for(let i = 0; i < wordElements.length ; i++){
+					
+					let currentWord = document.getElementById('word' + (i+1)).innerHTML.trim();
+					
+					if(currentWord == typed){
+						let random = Math.floor(Math.random() * words.length);
+						
+						while(words[random] == typed){
+							random = Math.floor(Math.random() * words.length);
+						}
+						
+						document.getElementById("word" + (i + 1)).innerHTML = words[random];
+						
+						let oldClass = wordElements[i].className ;
+						
+						if(oldClass.includes("fall1") ){
+							wordElements[i]. className = oldClass.replace('fall1' , 'fall2');
+						}else{
+							wordElements[i]. className = oldClass.replace('fall2' , 'fall1');
+						}
+						
+						score  = score + 5;
+						correct ++ ;
+						
+						document.getElementById('score').innerHTML = score ;
+						document.getElementById('correct').innerHTML = correct;
+						
+						document.getElementById("typeInput").value = "";
+						break;
+					}
+				}
+				}
+				 input.addEventListener("keyup", function() {
+					checkword();
+				});
 			
-
 		</script>
 	</body>
 	
